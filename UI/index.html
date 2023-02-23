@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X-yug</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <style>
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {}
+        
+        section {
+            padding: 60px 0;
+            min-height: 100vh;
+        }
+        
+        a,
+        a:hover,
+        a:focus,
+        a:active {
+            text-decoration: none;
+            outline: none;
+        }
+        
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        
+        .bg-gradient {
+            background: #393e9e;
+            background: -webkit-linear-gradient(to right, #797cd2, #393e9e);
+            background: linear-gradient(to right, #797cd2, #393e9e);
+        }
+        
+        .bg-overlay-gradient {
+            background: #393e9e;
+            background: -webkit-linear-gradient(to right, #797cd2, #393e9e);
+            background: linear-gradient(to right, #797cd2, #393e9e);
+            opacity: 0.9;
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .home-table-center {
+            display: table-cell;
+            vertical-align: middle;
+        }
+        
+        .home-table {
+            display: table;
+            width: 100%;
+            min-height: 100vh;
+            height: 100%;
+        }
+        
+        .header_title {
+            font-size: 44px;
+            line-height: 1.2;
+            max-width: 850px;
+            text-transform: capitalize;
+        }
+        
+        .small_title p {
+            font-size: 16px;
+            border-radius: 30px;
+            padding: 4px 18px;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: inline-block;
+        }
+        
+        .header_subtitle {
+            line-height: 1.8;
+            max-width: 450px;
+            color: rgba(255, 255, 255, 0.6) !important;
+        }
+        
+        .home-desk {
+            position: relative;
+            top: 60px;
+            z-index: 100;
+        }
+        
+        .btn-custom {
+            background-color: #0ebdca;
+            border: 2px solid #0ebdca;
+            color: #fff;
+            font-size: 14px;
+            transition: all 0.5s;
+            border-radius: 5px;
+            letter-spacing: 1px;
+            text-transform: capitalize;
+        }
+        
+        .btn-custom:hover {
+            opacity: 0.8;
+            background-color: #0ebdca !important;
+            border: 2px solid black !important;
+        }
+        
+        .account_box {
+            border-radius: 12px;
+            /* box-shadow: 10px -10px 0 4px #0ebdca; */
+            padding: 50px 40px;
+            box-shadow: 0px 4px 11px 8px grey;
+        }
+        
+        .account_box h5 {
+            font-size: 16px;
+            max-width: 100%;
+            line-height: 1.4;
+        }
+        
+        .account_box .form-control {
+            box-shadow: none !important;
+            color: #fff;
+            height: 46px;
+            border: none;
+            border-radius: 3px;
+            font-size: 14px;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .account_box .form-control::-webkit-input-placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .account_box .form-control::-moz-placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .account_box .form-control:-ms-input-placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .account_box .form-control:-moz-placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        body {
+            background-image: radial-gradient(circle, #182942, #2b3a57, #3e4c6c, #535e82, #687199);
+        }
+    </style>
+</head>
+
+<body>
+    <section class="p-0">
+        <div class="bg-gradient position-relative h-100vh">
+            <div class="home-table">
+                <div class="home-table-center">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-5">
+                                <div class="text-center">
+
+                                </div>
+                                <div class="account_box bg-gradient">
+
+                                    <form>
+                                        <div class="col-lg-12 mt-3">
+                                            <label class="text-white">Name</label>
+                                            <input type="email" id="exampleInputEmail1" class="form-control trial-input" placeholder="Name">
+                                        </div>
+                                        <div class="col-lg-12 mt-3">
+                                            <label class="text-white">Mobile Number</label>
+                                            <input type="number" id="exampleInputEmail1" class="form-control trial-input" placeholder="Mobile Number">
+                                        </div>
+                                        <div class="col-lg-12 mt-3">
+                                            <label class="text-white">Email</label>
+                                            <input type="email" id="exampleInputEmail1" class="form-control trial-input" placeholder="Email Id">
+                                        </div>
+                                        <div class="col-lg-12 mt-3">
+                                            <label class="text-white">Reference ID</label>
+                                            <input type="email" id="exampleInputEmail1" class="form-control trial-input" placeholder="Reference ID">
+                                        </div>
+                                        <div class="col-lg-12 mt-3">
+                                            <label class="text-white">Message</label>
+                                            <input type="email" id="exampleInputEmail1" class="form-control trial-input" placeholder="Message">
+                                        </div>
+                                        <button type="button" onclick="userAction" class="btn btn-custom w-100 mt-3" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                            SUBMIT
+                                        </button>
+
+                                    </form>
+                                    <!-- Modal -->
+                                    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h1 class="modal-title fs-5" id="exampleModalLabel">Share Code</h1>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    ...
+                                                </div>
+                                                <div class="modal-footer">
+
+                                                    <button id="button" type="button" class="btn btn-primary">Send</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- end modal -->
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- modal -->
+    <!-- Button trigger modal -->
+
+
+
+    <footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous">
+        </script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+        <script>
+            $("button").click(function(e) {
+                e.preventDefault();
+                //  const response = await fetch('https://staging-api.dev.goldsikka.in/api/ecom/newarrivals');
+                $.ajax({
+                    // url: "https://api.github.com/users/anuradha9712",
+                    url: "https://api.razorpay.com/v1/payment_links",
+                    type: "POST",
+                    headers: {
+                        "Authorization": "Basic " + btoa("rzp_live_uvxtS5LwJPMIOP" + ":" + "lYGpqHKvY327CDEvnQLP7mCp"),
+                        'Content-Type': 'application/json',
+                        'Access-Control-Allow-Origin': '*'
+                    },
+                    data: {
+                        "amount": 100,
+                        "currency": "INR",
+                        "accept_partial": false,
+                        "first_min_partial_amount": 100,
+                        "expire_by": 1691097057,
+                        "reference_id": "TSsd1989",
+                        "description": "Payment for policy no #23456",
+                        "customer": {
+                            "name": "Gaurav Kumar",
+                            "contact": "+919949385447",
+                            "email": "am.xyug@gmail.com"
+                        },
+                        "notify": {
+                            "sms": true,
+                            "email": true
+                        },
+                        "reminder_enable": true,
+                        "notes": {
+                            "policy_name": "Jeevan Bima"
+                        }
+
+                    },
+
+                    crossDomain: true,
+                    success: function(result) {
+                        console.log(`res`, result);
+                    },
+                    error: function(err) {
+                        console.log(`err`, err)
+                    }
+                })
+            })
+
+
+            const userAction = async() => {
+                const response = await fetch('http://example.com/movies.json', {
+                    method: 'POST',
+                    body: myBody, // string or object
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const myJson = await response.json(); //extract JSON from the http response
+                // do something with myJson
+            }
+        </script>
+    </footer>
+
+</body>
+
+</html>

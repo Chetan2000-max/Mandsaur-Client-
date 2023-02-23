@@ -1,0 +1,15 @@
+<head>
+    <script src="https://static.filestackapi.com/v3/filestack.js">
+    </script>
+</head>
+
+<body>
+    <script>
+        client = filestack.init('YOUR API KEY');
+        client.pick({
+            fromSources: ['bg.jpg'],
+        }).then(function(result) {
+            console.log(JSON.stringify(result.filesUploaded))
+        })
+    </script>
+</body>

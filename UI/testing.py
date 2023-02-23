@@ -1,0 +1,1 @@
+print("You have executed Python file from JS")
