@@ -14,6 +14,7 @@ import json
 
 from time import gmtime, sleep, strftime, localtime
 import calendar
+import datetime
 
 from subprocess import Popen
 from multiprocessing import Process
@@ -23,7 +24,7 @@ import sys
 from audio import *
 from audiobg import *
 from captureimage import *
-# from pyUIdispenserA import *
+from pyUIdispenserA import *
 
 from goldpage import pageshow, pageclose 
 
@@ -54,14 +55,15 @@ def callapi():
     return response
 
 # def sockettest():
-# engine.load('C://Users/Administrator/Desktop/ATM Python/ATM Python/UI/main.qml')
-engine.load('C://Users/start/OneDrive/Desktop/ATM Python/ATM Python/UI/main.qml')
+engine.load('C://Users/Administrator/Desktop/ATM Python/ATM Python/UI/main.qml')
+# engine.load('C://Users/start/OneDrive/Desktop/ATM Python/ATM Python/UI/main.qml')
 
 class Backend(QObject):
     oldprice = 0
     scanprice = 0
     stop_threads = False
     verify_status = False
+    counter_status = True
     qr_id = "test"
     billno = "billtest"
     billtype = "Gold"
@@ -76,6 +78,15 @@ class Backend(QObject):
     billgrams = "0"
     tempamount = "0"
     paytax = '0'
+    tstatus = "jg"
+    
+    
+    st1_image = "demo"
+    st2_image = "demo"
+    st3_image = "demo"
+    st4_image = "demo"
+    st5_image = "demo"
+    st6_image = "demo"
 
     tid = "51651"
     tmode = "hbdsfh"
@@ -118,7 +129,7 @@ class Backend(QObject):
             print(myprice["liveprice"])
             unitcolor = 'gold'
             self.oldprice = newprice
-            self.updated.emit(str(myprice["liveprice"]+10), unitcolor, str(myprice["silver_price"]))
+            self.updated.emit(str(myprice["liveprice"]+10), unitcolor, str(myprice["silver_price"]) )
             # self.updated.emit(str(self.lockedprice), unitcolor, str(round(myprice["silver_price"], 2)))
         else:
             print(myprice["liveprice"])
@@ -133,6 +144,25 @@ class Backend(QObject):
     def testfun(self, strrrr):
         sleep(5)
         print("strrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr")
+        
+    @pyqtSlot(str, str)   
+    def countdowntrig(self, m, s):
+        sleep(2)
+        self.counter_status = True
+        total_seconds = m * 60 + s
+        while total_seconds > 0:
+            if(self.counter_status):
+                timer = datetime.timedelta(seconds = total_seconds)
+                print(timer, end="\r")
+                sleep(1)     
+                total_seconds -= 1
+            else:
+                return
+        print("Bzzzt! The countdown is at zero seconds!")
+        rcount = engine.rootObjects()[0].findChild(QObject, "counttimer")
+        # tempstr = self.scanprice[6:-5]
+        rcount.setProperty('text', "ghchcgcghc")
+    
 
     @pyqtSlot(str, str)
     def simplify(self, str, str1):
@@ -158,25 +188,55 @@ class Backend(QObject):
 
         if(paytype=="credit"):
             vall2 = math.floor(((vall*3.245)/100) * 10 ** 2) / 10 ** 2
-            r1.setProperty('text',"<h2>Card Charges : Rs. "+str(vall2)+" ( 2.75% + 18% GST )</h2>")
+            r1.setProperty('text',"<h2>Card Charges : Rs. "+str(vall2)+"</h2>")
             r2 = engine.rootObjects()[0].findChild(QObject, "amountprice_obj_buyinfo")
             # tempstr = self.scanprice[6:-5]
             vall3 = math.floor((float(vall)+float(vall2)) * 10 ** 2) / 10 ** 2
             r2.setProperty('text', "<h5>₹ "+str(vall3)+"</h5>")
+            r3 = engine.rootObjects()[0].findChild(QObject, "paytaxtxt11_object")
+            r3.setProperty('text',"( 2.75% + 18% GST )")
+            
 
         elif(paytype=="debit"):
             vall2 = math.floor(((vall*1.062)/100) * 10 ** 2) / 10 ** 2
-            r1.setProperty('text',"<h2>Card Charges : Rs. "+str(vall2)+" ( 0.9% + 18% GST )</h2>")
+            r1.setProperty('text',"<h2>Card Charges : Rs. "+str(vall2)+"</h2>")
             r2 = engine.rootObjects()[0].findChild(QObject, "amountprice_obj_buyinfo")
             # tempstr = self.scanprice[6:-5]
             vall3 = math.floor((float(vall)+float(vall2)) * 10 ** 2) / 10 ** 2
             r2.setProperty('text', "<h5>₹ "+str(vall3)+"</h5>")
+            r3 = engine.rootObjects()[0].findChild(QObject, "paytaxtxt11_object")
+            r3.setProperty('text',"( 0.9% + 18% GST )")
+            
 
         elif(paytype=="qr"):
             # vall2 = math.floor(((vall*1.062)/100) * 10 ** 2) / 10 ** 2
             r1.setProperty('text',"")
             r2 = engine.rootObjects()[0].findChild(QObject, "amountprice_obj_buyinfo")
             r2.setProperty('text', "<h5>₹ "+str(vall)+"</h5>")
+
+    @pyqtSlot(str)
+    def updatestockapi(self, grams, count):
+        sleep(1)
+        print("grams in update stock ----", grams)
+        print("count in update stock ----", count)
+        updata = {
+            "atmid": 1,
+            "type": "Gold",
+            "grams": grams,
+            "count": count                                                    
+        }        
+        
+        updatestock_res = requests.post("http://65.1.28.7:3000/api/updatestock", json=updata)
+        update_res = updatestock_res.json()
+        print(update_res)
+        
+    @pyqtSlot(str)
+    def updatestock_trig(self, strrr):
+        uptrig = threading.Thread(target=self.updatestockapi, args=(self.billgrams, -1))
+        uptrig.start() # Will run "foo"
+        uptrig.is_alive()
+   
+    
 
     @pyqtSlot(str)
     def play_audio(self, str, lang):
@@ -231,7 +291,6 @@ class Backend(QObject):
         elif(str=="insert"): 
             print("selected lang", lang)
             insertcard_sound(lang)
-            
     
 
     @pyqtSlot(str)
@@ -239,12 +298,92 @@ class Backend(QObject):
         print("printing pageshow")
         if(str=="show"):
             resumebg()
+            self.st1_image = 'demo'
+            self.st2_image = 'demo'
+            self.st3_image = 'demo'
+            self.st4_image = 'demo'
+            self.st5_image = 'demo'
+            self.st6_image = 'demo'
             pageshow()
             
         elif(str=="hide"):
             pausebg()
             pageclose()
             self.lockprice_trigger("hsdb")
+            
+            
+    @pyqtSlot(str)
+    def stopcounter(self, str):
+        self.counter_status = False
+        
+    @pyqtSlot(str)
+    def checkstock(self, type):
+        sleep(1)
+        stockdata = requests.get("http://65.1.28.7:3000/api/singleatmstocks/1")
+        stockjson = stockdata.json()
+        print("Stock data", stockjson)
+        
+        for stockitem in stockjson:
+            if(stockitem['grams'] == 0.5 and stockitem['count'] > 0 ):
+                self.st1_image = '../assets/gold/gold1.png'
+            elif(stockitem['grams'] == 1 and stockitem['count'] > 0 ):
+                self.st2_image = '../assets/gold/gold2.png'
+            elif(stockitem['grams'] == 2 and stockitem['count'] > 0 ):
+                self.st3_image = '../assets/gold/gold3.png'
+            elif(stockitem['grams'] == 5 and stockitem['count'] > 0 ):
+                self.st4_image = '../assets/gold/gold4.png'        
+            elif(stockitem['grams'] == 10 and stockitem['count'] > 0 ):
+                self.st5_image = '../assets/gold/gold5.png'        
+            elif(stockitem['grams'] == 20 and stockitem['count'] > 0 ):
+                self.st6_image = '../assets/gold/gold6.png'
+        
+    @pyqtSlot(str)
+    def setviews_forstock(self, strr):
+        print("i am in setviews forstock")
+        print(self.st2_image)
+        if(self.st1_image!='demo'):
+            r1 = engine.rootObjects()[0].findChild(QObject, "gimg1")
+            r1.setProperty('source', str(self.st1_image))
+        
+        if(self.st2_image!='demo'):
+            r2 = engine.rootObjects()[0].findChild(QObject, "gimg2")
+            r2.setProperty('source', str(self.st2_image))
+            
+        if(self.st3_image!='demo'):
+            r3 = engine.rootObjects()[0].findChild(QObject, "gimg3")
+            r3.setProperty('source', str(self.st3_image))
+            
+        if(self.st4_image!='demo'):
+            r4 = engine.rootObjects()[0].findChild(QObject, "gimg4")
+            r4.setProperty('source', str(self.st4_image))
+            
+        if(self.st5_image!='demo'):
+            r5 = engine.rootObjects()[0].findChild(QObject, "gimg5")
+            r5.setProperty('source', str(self.st5_image))
+            
+        if(self.st6_image!='demo'):
+            r6 = engine.rootObjects()[0].findChild(QObject, "gimg6")
+            r6.setProperty('source', str(self.st6_image))
+        
+    @pyqtSlot(str)
+    def checkstock_trigger(self, str):
+        stock_trigger = threading.Thread(target=self.checkstock, args=(str,))
+        stock_trigger.start() # Will run "foo"
+        stock_trigger.is_alive()
+   
+        
+
+        
+    @pyqtSlot(str)
+    def check_transaction_status(self, strrrr):
+        self.tstatus = requests.get("http://65.1.28.7:3000/api/atmdevice/1")
+        print("transaction status", self.tstatus.json())
+        rtrans = engine.rootObjects()[0].findChild(QObject, "transtrig")
+        rtrans.setProperty('text', str(self.tstatus.json()))        
+        return self.tstatus.json()
+
+        
+            
 
     @pyqtSlot(str, str)
     def play_trigger(self, str, lang):
@@ -372,6 +511,7 @@ class Backend(QObject):
             self.tdetail = finalstr
             printme_program(self.billno, self.billtype, self.ratepergram, self.billcarat, self.billpurity, self.billtaxamount, self.totalamount[6:-5], self.billgrams, self.tempamount, self.tid, self.tmode, self.tdetail, "live")
         else:
+            self.paytax = self.paytax[22:-5]
             printme_program(self.billno, self.billtype, self.ratepergram, self.billcarat, self.billpurity, self.billtaxamount, self.totalamount[6:-5], self.billgrams, self.tempamount, self.tid, self.tmode, self.tdetail, self.paytax)
 
 
@@ -472,8 +612,8 @@ class Backend(QObject):
             "SequenceNumber": 1,                            
             "AllowedPaymentMode": "1",                              
             "MerchantStorePosCode": "1091294973",
-            # "Amount": str(self.totalamount[6:-5].replace('.', '')),                                     
-            "Amount": str("100"),                                     
+            "Amount": str(self.totalamount[6:-5].replace('.', '')),                                     
+            # "Amount": str("100"),                                     
             "UserID": "",                 
             "MerchantID":612792 ,                                
             "SecurityToken": "c18d4cec-e453-4b03-8704-0db3d98f3656",
@@ -561,7 +701,6 @@ class Backend(QObject):
     def createQRCode(self, amount, tempbilltype, tempgrams, verifyfun=verifyfun):
         print("TEMP GRAMS  "+ str(tempgrams) )
         print("SELF TEMP GRAMS  "+ str(self.billgrams) )
-        print("Total amount  "+ str(amount) )
         time_stamp = calendar.timegm(gmtime())
         print(time_stamp)
         print(amount)
@@ -587,8 +726,9 @@ class Backend(QObject):
             "payment_amount": 100,
             # "payment_amount": str(self.totalamount[6:-5].replace('.', '')),
             "description": "For Store 1",
-            "customer_id": "cust_Ku6Ym4cbLkiTB5",
-            "close_by": time_stamp+3600, #current_time + 1 hour, will expire
+            # "customer_id": "cust_Ku6Ym4cbLkiTB5", # Sai Reddy
+            "customer_id": "cust_LNOEli9QM8vwlc", #Goldsikka
+            "close_by": time_stamp+120, #current_time + 1 hour, will expire
             "notes": {
                 "purpose": "Testing QR will expire in 1 hour"
             }
@@ -673,7 +813,6 @@ class Backend(QObject):
         response112 = callapi()
         myprice = response112.json()
         self.lockedprice = round(myprice["liveprice"], 2)+10
-        print("PRINT FOR SELF LOCKED PRICE ------"+ str(self.lockedprice))
         self.taxamount = round((self.lockedprice*4)/100)
         print("lock price locked -----"+str(self.lockedprice))
         print(self.taxamount)
@@ -688,6 +827,17 @@ class Backend(QObject):
         thr643.start() # Will run "foo"
         thr643.is_alive()
         return
+    
+    @pyqtSlot(str)
+    def count_trigger(self, str):
+        print("I am in count trigger")
+        self.counter_status = False
+        thrcountdown = threading.Thread(target=self.countdowntrig, args=(0, 30))
+        thrcountdown.start() # Will run "foo"
+        thrcountdown.is_alive()
+        
+    
+            
         
     def post_transaction(self, str):
 

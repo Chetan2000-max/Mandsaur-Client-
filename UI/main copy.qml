@@ -987,7 +987,7 @@ ApplicationWindow {
                                     icon.width: 14
                                     checkable: true
                                     background: Rectangle {
-                                        color: "gold"
+                                        color: "grey"
                                         border.width: 1
                                         border.color: "blue"
                                         radius: 10
@@ -995,8 +995,8 @@ ApplicationWindow {
 
                                     Connections {
                                         onClicked: {
-                                            backend.play_trigger("buysilver", language)
-                                            stack.push(silver_secondscreen, StackView.Immediate)
+                                            // backend.play_trigger("buysilver", language)
+                                            // stack.push(silver_secondscreen, StackView.Immediate)
                                         }
                                         // onClicked: {
                                         //         var component = Qt.createComponent("main.qml")

@@ -21,13 +21,13 @@ ApplicationWindow {
     property string lockprice
     property string selectedprice : "reddy"
     property string selected_taxamount : "reddy"
-    property string paytaxamount : "reddy"
     property bool lockstatus: false
     property string language : "english"
 
     StackView {
         id: stack
         initialItem: firstscreen
+        // initialItem: languagescreen
         anchors.fill: parent
     }  
 
@@ -288,7 +288,20 @@ ApplicationWindow {
                                 console.log("shdbhjdsv sdhababsdhfbhasudf ashdcbbasdbcbasdcchcvsdcubsdcuabvsduc")
                             }
                         }
-
+                        
+                        TextField {
+                            id: counttimer
+                            objectName: "counttimer"
+                            visible: false
+                            text: 'hgchj'
+                            onTextChanged: {
+                                stack.clear()
+                                stack.push(firstscreen, StackView.Immediate)
+                                lockstatus = false
+                                backend.pricespage("show")
+                            }
+                        }
+                       
                                 Button {
                                     id: clickhere
                                     anchors.topMargin: 30
@@ -315,15 +328,43 @@ ApplicationWindow {
 
                                     Connections {
                                         onClicked: {
-                                            backend.pricespage("hide")
-                                            backend.play_trigger("welcome", "cbghb")
-                                            // backend.lockprice_trigger(currTime)
-                                            lockprice = currTime
-                                            stack.push(languagescreen, StackView.Immediate)
-                                            console.log(currTime, silverprice)
+                                            if(true){
+                                                var transstatus = backend.check_transaction_status("jfhgv")
+                                                console.log(transstatus)
+                                            }
+                                            // backend.pricespage("hide")
+                                            // backend.play_trigger("welcome", "cbghb")
+                                            // backend.count_trigger("cgc")
+                                            // // backend.lockprice_trigger(currTime)
+                                            // lockprice = currTime
+                                            // stack.push(languagescreen, StackView.Immediate)
+                                            // console.log(currTime, silverprice)
                                         }
                                     }
                                 }  
+
+                                TextField{
+                        id: transtrig
+                        objectName: "transtrig"
+                        text: 'hgfxdghj'
+                        visible: false
+                        onTextChanged: {
+                            console.log("qml trans status ",transtrig.text)
+                            if(transtrig.text == "True" || transtrig.text == "true"){
+                                backend.pricespage("hide")
+                                backend.play_trigger("welcome", "cbghb")
+                                backend.count_trigger("cgc")
+                                // backend.lockprice_trigger(currTime)
+                                lockprice = currTime
+                                stack.push(languagescreen, StackView.Immediate)
+                                console.log(currTime, silverprice)
+                                backend.checkstock_trigger("gold")
+                            }
+                           else{
+                             console.log("qml trans status ",transtrig.text)
+                           }
+                        }
+                    }
 
 
                                 GridLayout {
@@ -392,7 +433,6 @@ ApplicationWindow {
                                     // lockprice = currTime
                                     selectedprice = '0'
                                     selected_taxamount = '0'
-                                    paytaxamount = '0'
                                     lockstatus = true
                                     language = "hindi"
                                 }
@@ -449,6 +489,22 @@ ApplicationWindow {
                     fillMode: Image.PreserveAspectCrop
                     clip: true
                 }
+
+                // Text {
+                //             id: headlocktxt
+                //             text: '<h2>Lock Price : Rs.'+lockprice+'</h2>'
+                //             font.bold : bool
+                //             font.pixelSize : 25
+                //             color: '#fff'
+                //             leftPadding: 50
+                //             topPadding: 50
+                //             // anchors.top: button.bottom
+                //             font.family: Constants.font.family
+                            
+                //             anchors.verticalCenter: parent.verticalCenter
+                            
+                           
+                //         }
                 // Image {
                 //     sourceSize.width: parent.width
                 //     sourceSize.height: parent.height
@@ -513,6 +569,7 @@ ApplicationWindow {
                                         stack.pop(StackView.Immediate)
                                         backend.play_trigger("stop", "immediate")
                                         backend.pricespage("show")
+                                        backend.stopcounter("gg")
 
                                     }
                                     // onClicked: {
@@ -607,7 +664,10 @@ ApplicationWindow {
                                         onClicked: {
                                             language = "english"
                                             backend.play_trigger("option", language)
+                                            // backend.count_trigger("cgc")
                                             stack.push(productsscreen, StackView.Immediate)
+                                            backend.count_trigger("cgc")
+
                                         }
                                         // onClicked: {
                                         //         var component = Qt.createComponent("main.qml")
@@ -657,6 +717,7 @@ ApplicationWindow {
                                             language = "hindi"
                                             backend.play_trigger("option", language)
                                             stack.push(productsscreen, StackView.Immediate)
+                                            backend.count_trigger("cgc")
                                         }
                                         // onClicked: {
                                         //         var component = Qt.createComponent("main.qml")
@@ -705,6 +766,8 @@ ApplicationWindow {
                                             language = "telugu"
                                             backend.play_trigger("option", language)
                                             stack.push(productsscreen, StackView.Immediate)
+                                            backend.count_trigger("cgc")
+
                                         }
                                         // onClicked: {
                                         //         var component = Qt.createComponent("main.qml")
@@ -858,6 +921,7 @@ ApplicationWindow {
                                     {
                                         backend.play_trigger("stop", "immediate")
                                         stack.pop(StackView.Immediate)
+                                        backend.count_trigger("cgc")
                                     }
                                     // onClicked: {
                                     //         var component = Qt.createComponent("main.qml")
@@ -949,8 +1013,11 @@ ApplicationWindow {
 
                                     Connections {
                                         onClicked: {
+
                                             backend.play_trigger("buygold", language)
                                             stack.push(secondscreen, StackView.Immediate)
+                                            backend.count_trigger("cgc")
+
                                         }
                                         // onClicked: {
                                         //         var component = Qt.createComponent("main.qml")
@@ -989,7 +1056,7 @@ ApplicationWindow {
                                     icon.width: 14
                                     checkable: true
                                     background: Rectangle {
-                                        color: "gold"
+                                        color: "grey"
                                         border.width: 1
                                         border.color: "blue"
                                         radius: 10
@@ -997,8 +1064,8 @@ ApplicationWindow {
 
                                     Connections {
                                         onClicked: {
-                                            backend.play_trigger("buysilver", language)
-                                            stack.push(silver_secondscreen, StackView.Immediate)
+                                            // backend.play_trigger("buysilver", language)
+                                            // stack.push(silver_secondscreen, StackView.Immediate)
                                         }
                                         // onClicked: {
                                         //         var component = Qt.createComponent("main.qml")
@@ -1110,6 +1177,8 @@ ApplicationWindow {
 
         Component.onCompleted: {
             // backend.play_trigger("selectgrams", language)
+                                        backend.setviews_forstock("sample")
+
             backend.capture_trigger("Start")
 
             if(language == "hindi"){
@@ -1172,6 +1241,18 @@ ApplicationWindow {
                     fillMode: Image.PreserveAspectCrop
                     clip: true
                 }
+
+                 TextField {
+                            id: stockimage
+                            objectName: "stockimage"
+                            visible: false
+                            text: 'hgchj'
+                            onTextChanged: {
+                                console.log("dgdfgdfdfdgnfgfgnfgnfgn             ",stockimage.text)
+                                cardimage2.source = stockimage.text
+                            }
+                        }
+
                 // Image {
                 //     sourceSize.width: parent.width
                 //     sourceSize.height: parent.height
@@ -1250,15 +1331,22 @@ ApplicationWindow {
                             Image{
                                 id: cardimage1
                                 width: 125
+                                objectName: "gimg1"
+                                cache: false
                                 height: 225
-                                source: '../assets/gold/gold1.png'
+                                source: '../assets/gold/gold1-disable.png'
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 MouseArea {
                                     anchors.fill: parent
                                     onClicked: {
-                                        selectedprice = Math.floor((lockprice*0.5) * 10 ** 2) / 10 ** 2
-                                        selected_taxamount = Math.floor((((lockprice*4)/100)*0.5) * 10 ** 2) / 10 ** 2
-                                        stack.push(thirdscreen,  {value: price1.text, denom: 0.5, type: "Gold", ratepergram : lockprice, amount : Math.floor((lockprice*0.5) * 10 ** 2) / 10 ** 2, taxamount: Math.floor((((lockprice*4)/100)*0.5) * 10 ** 2) / 10 ** 2}, StackView.Immediate)
+                                        if(cardimage1.source == "../assets/gold/gold1-disable.png"){
+                                            return
+                                        }else{
+                                            selectedprice = Math.floor((lockprice*0.5) * 10 ** 2) / 10 ** 2
+                                            selected_taxamount = Math.floor((((lockprice*4)/100)*0.5) * 10 ** 2) / 10 ** 2
+                                            stack.push(thirdscreen,  {value: price1.text, denom: 0.5, type: "Gold", ratepergram : lockprice, amount : Math.floor((lockprice*0.5) * 10 ** 2) / 10 ** 2, taxamount: Math.floor((((lockprice*4)/100)*0.5) * 10 ** 2) / 10 ** 2}, StackView.Immediate)
+                                            backend.count_trigger("cgc")
+                                        }
                                     }
                                 }
                                
@@ -1296,18 +1384,25 @@ ApplicationWindow {
                             Layout.preferredWidth  : grid2.prefWidth1(this)
                             Layout.preferredHeight : grid2.prefHeight1(this)
                             color: '#1A2e22'
+
                             Image{
                                 id: cardimage2
                                 width: 125
                                 height: 225
-                                source: '../assets/gold/gold2.png'
+                                objectName: "gimg2"
+                                source: '../assets/gold/gold2-disable.png'
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 MouseArea {
                                     anchors.fill: parent
                                     onClicked: {
-                                        selectedprice = Math.floor((lockprice*1) * 10 ** 2) / 10 ** 2
-                                        selected_taxamount = Math.floor((((lockprice*4)/100)*1) * 10 ** 2) / 10 ** 2
-                                        stack.push(thirdscreen,  {value: price2.text, denom: 1, type: "Gold", ratepergram : lockprice, amount : Math.floor((lockprice*1) * 10 ** 2) / 10 ** 2, taxamount: Math.floor((((lockprice*4)/100)*1) * 10 ** 2) / 10 ** 2}, StackView.Immediate)
+                                        if(cardimage2.source == "../assets/gold/gold2-disable.png"){
+                                            return
+                                        }else{
+                                            selectedprice = Math.floor((lockprice*1) * 10 ** 2) / 10 ** 2
+                                            selected_taxamount = Math.floor((((lockprice*4)/100)*1) * 10 ** 2) / 10 ** 2
+                                            stack.push(thirdscreen,  {value: price2.text, denom: 1, type: "Gold", ratepergram : lockprice, amount : Math.floor((lockprice*1) * 10 ** 2) / 10 ** 2, taxamount: Math.floor((((lockprice*4)/100)*1) * 10 ** 2) / 10 ** 2}, StackView.Immediate)
+                                            backend.count_trigger("cgc")
+                                        }
                                     }
                                 }
                             }
@@ -1339,14 +1434,20 @@ ApplicationWindow {
                                 id: cardimage3
                                 width: 125
                                 height: 225
-                                source: '../assets/gold/gold3.png'
+                                objectName: "gimg3"
+                                source: '../assets/gold/gold3-disable.png'
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 MouseArea {
                                     anchors.fill: parent
                                     onClicked: {
-                                        selectedprice = Math.floor((lockprice*2) * 10 ** 2) / 10 ** 2
-                                        selected_taxamount = Math.floor((((lockprice*4)/100)*2) * 10 ** 2) / 10 ** 2
-                                        stack.push(thirdscreen,  {value: price3.text, denom: 2, type: "Gold", ratepergram : lockprice, amount : Math.floor((lockprice*2) * 10 ** 2) / 10 ** 2, taxamount: Math.floor((((lockprice*4)/100)*2) * 10 ** 2) / 10 ** 2}, StackView.Immediate)
+                                        if(cardimage3.source == "../assets/gold/gold3-disable.png"){
+                                            return
+                                        }else{
+                                            selectedprice = Math.floor((lockprice*2) * 10 ** 2) / 10 ** 2
+                                            selected_taxamount = Math.floor((((lockprice*4)/100)*2) * 10 ** 2) / 10 ** 2
+                                            stack.push(thirdscreen,  {value: price3.text, denom: 2, type: "Gold", ratepergram : lockprice, amount : Math.floor((lockprice*2) * 10 ** 2) / 10 ** 2, taxamount: Math.floor((((lockprice*4)/100)*2) * 10 ** 2) / 10 ** 2}, StackView.Immediate)
+                                            backend.count_trigger("cgc")
+                                        }
                                     }
                                 }
                             }
@@ -1397,15 +1498,21 @@ ApplicationWindow {
                             Image{
                                 id: cardimage5
                                 width: 125
+                                objectName: "gimg4"
                                 height: 225
-                                source: '../assets/gold/gold4.png'
+                                source: '../assets/gold/gold4-disable.png'
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 MouseArea {
                                     anchors.fill: parent
                                     onClicked: {
-                                        selectedprice = Math.floor((lockprice*5) * 10 ** 2) / 10 ** 2
-                                        selected_taxamount = Math.floor((((lockprice*4)/100)*5) * 10 ** 2) / 10 ** 2
-                                        stack.push(thirdscreen,  {value: price5.text, denom: 5, type: "Gold", ratepergram : lockprice, amount : Math.floor((lockprice*5) * 10 ** 2) / 10 ** 2, taxamount: Math.floor((((lockprice*4)/100)*5) * 10 ** 2) / 10 ** 2}, StackView.Immediate)
+                                        if(cardimage5.source == "../assets/gold/gold4-disable.png"){
+                                            return
+                                        }else{
+                                            selectedprice = Math.floor((lockprice*5) * 10 ** 2) / 10 ** 2
+                                            selected_taxamount = Math.floor((((lockprice*4)/100)*5) * 10 ** 2) / 10 ** 2
+                                            stack.push(thirdscreen,  {value: price5.text, denom: 5, type: "Gold", ratepergram : lockprice, amount : Math.floor((lockprice*5) * 10 ** 2) / 10 ** 2, taxamount: Math.floor((((lockprice*4)/100)*5) * 10 ** 2) / 10 ** 2}, StackView.Immediate)
+                                            backend.count_trigger("cgc")
+                                        }
                                     }
                                 }
                             }
@@ -1438,14 +1545,20 @@ ApplicationWindow {
                                 id: cardimage6
                                 width: 125
                                 height: 225
-                                source: '../assets/gold/gold5.png'
+                                objectName: "gimg5"
+                                source: '../assets/gold/gold5-disable.png'
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 MouseArea {
                                     anchors.fill: parent
                                     onClicked: {
-                                        selectedprice = Math.floor((lockprice*10) * 10 ** 2) / 10 ** 2
-                                        selected_taxamount = Math.floor((((lockprice*4)/100)*10) * 10 ** 2) / 10 ** 2
-                                        stack.push(thirdscreen,  {value: price6.text, denom: 10, type: "Gold", ratepergram : lockprice, amount : Math.floor((lockprice*10) * 10 ** 2) / 10 ** 2, taxamount: Math.floor((((lockprice*4)/100)*10) * 10 ** 2) / 10 ** 2}, StackView.Immediate)
+                                        if(cardimage6.source == "../assets/gold/gold5-disable.png"){
+                                            return
+                                        }else{
+                                            selectedprice = Math.floor((lockprice*10) * 10 ** 2) / 10 ** 2
+                                            selected_taxamount = Math.floor((((lockprice*4)/100)*10) * 10 ** 2) / 10 ** 2
+                                            stack.push(thirdscreen,  {value: price6.text, denom: 10, type: "Gold", ratepergram : lockprice, amount : Math.floor((lockprice*10) * 10 ** 2) / 10 ** 2, taxamount: Math.floor((((lockprice*4)/100)*10) * 10 ** 2) / 10 ** 2}, StackView.Immediate)
+                                            backend.count_trigger("cgc")
+                                        }
                                     }
                                 }
                             }
@@ -1478,13 +1591,20 @@ ApplicationWindow {
                                 id: cardimage7
                                 width: 125
                                 height: 225
+                                objectName: "gimg6"
                                 source: '../assets/gold/gold6-disable.png'
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 MouseArea {
                                     anchors.fill: parent
                                     onClicked: {
-                                        // selectedprice = price7.text
-                                        // stack.push(thirdscreen,  {value: price7.text, denom: 20, type: "Gold", ratepergram : lockprice, amount : lockprice*20, taxamount: ((lockprice*4)/100)*20}, StackView.Immediate)
+                                        if(cardimage7.source == "../assets/gold/gold6-disable.png"){
+                                            return
+                                        }else{
+                                            selectedprice = Math.floor((lockprice*20) * 10 ** 2) / 10 ** 2
+                                            selected_taxamount = Math.floor((((lockprice*4)/100)*20) * 10 ** 2) / 10 ** 2
+                                            stack.push(thirdscreen,  {value: price7.text, denom: 20, type: "Gold", ratepergram : lockprice, amount : Math.floor((lockprice*20) * 10 ** 2) / 10 ** 2, taxamount: Math.floor((((lockprice*4)/100)*20) * 10 ** 2) / 10 ** 2}, StackView.Immediate)
+                                            backend.count_trigger("cgc")
+                                        }
                                     }
                                 }
                             }
@@ -1597,6 +1717,8 @@ ApplicationWindow {
                                 Connections {
                                     onClicked: {
                                         stack.pop(StackView.Immediate)
+                                            backend.count_trigger("cgc")
+
                                     }
                                    
                                 }
@@ -1716,7 +1838,7 @@ ApplicationWindow {
                     columnSpacing: 0
                     columns : 12
                     width: parent.width
-                    anchors.topMargin: 150     
+                    anchors.topMargin: 100     
                     property double colMulti : grid.width / grid.columns
                     property double rowMulti : grid.height / grid.rows
                     function prefWidth(item){
@@ -1785,7 +1907,7 @@ ApplicationWindow {
                                     color: '#fff'
                                     // anchors.top: button.bottom
                                     font.family: Constants.font.family
-                                    topPadding: -400     
+                                    topPadding: -430     
                             }
 
                             Text{
@@ -1861,18 +1983,34 @@ ApplicationWindow {
                                     font.family: Constants.font.family   
                             }
 
+                            Text{
+                                    id: paytaxtxt11
+                                    text: ''
+                                    font.bold : bool
+                                    anchors.top: paytaxtxt.bottom
+                                    width: parent.width/5*4
+                                    font.pixelSize : 15
+                                    leftPadding: 210
+                                    topPadding: -30
+                                    color: '#fff'
+                                    objectName: "paytaxtxt11_object"
+                                    // anchors.top: button.bottom
+                                    font.family: Constants.font.family   
+                            }
+
                               
 
                             
                             Button {
                                 id: mytotal
                                 height: 70
-                                anchors.top: paytaxtxt.bottom                    
+                                anchors.top: paytaxtxt11.bottom                    
                                 text: ''
                                 highlighted: true
                                 flat: false
                                 padding: 20
                                 visible: true
+                                anchors.topMargin: 10
                                 width: parent.width/3*2
                                 palette.buttonText: "black"
                                 font.weight: Font.Bold
@@ -1965,22 +2103,28 @@ ApplicationWindow {
                                            
 
                                             if(paytype=="credit"){
-                                                backend.confirmprints(ratepergram, amount, taxamount, mytotal.text, paytaxtxt.text[26:-5])
+                                                backend.confirmprints(ratepergram, amount, taxamount, mytotal.text, paytaxtxt.text)
                                                 console.log("init "+value)
                                                 var finvar = value.substring(6);
                                                 var finvar1 = finvar.slice(0, -5);
                                                 console.log(finvar1)
                                                 backend.payment_trigger("upload", finvar1+"00", "Gold", denom)
                                                 stack.push(fourthscreen, StackView.Immediate)
+                                            
+                                            backend.stopcounter("sdgd")
+
 
                                             }else if(paytype=="debit"){
-                                                backend.confirmprints(ratepergram, amount, taxamount, mytotal.text, paytaxtxt.text[26:-5])
+                                                backend.confirmprints(ratepergram, amount, taxamount, mytotal.text, paytaxtxt.text)
                                                 console.log("init "+value)
                                                 var finvar = value.substring(6);
                                                 var finvar1 = finvar.slice(0, -5);
                                                 console.log(finvar1)
                                                 backend.payment_trigger("upload", finvar1+"00", "Gold", denom)
                                                 stack.push(fourthscreen, StackView.Immediate)
+                                            
+                                            backend.stopcounter("sdgd")
+
 
                                             }else if(paytype=="qr"){
                                                 backend.confirmprints(ratepergram, amount, taxamount, mytotal.text, paytaxtxt.text)
@@ -1989,6 +2133,8 @@ ApplicationWindow {
                                                 // console.log(price112.text)
                                                 backend.createQRCode(value, "Gold", denom)
                                                 stack.push(scanqrscreen,  {selectedvalue : value, selectedgrams : denom}, StackView.Immediate)
+                                            
+                                            backend.stopcounter("sdgd")
 
                                             }
                                         }
@@ -2037,6 +2183,8 @@ ApplicationWindow {
                                     Connections {
                                         onClicked: {
                                             stack.pop(StackView.Immediate)
+                                            backend.count_trigger("cgc")
+
                             //                 backend.play_trigger('wait', language)
                             //                 console.log(value)
                             //                 console.log(denom)
@@ -2221,7 +2369,10 @@ ApplicationWindow {
                                 }
 
                                 Connections {
-                                    onClicked: stack.pop(StackView.Immediate)
+                                    onClicked: {
+                                        stack.pop(StackView.Immediate)
+                                            backend.count_trigger("cgc")
+                                    }
                                     // onClicked: {
                                     //         var component = Qt.createComponent("main.qml")
                                     //         win = component.createObject(root)
@@ -2318,11 +2469,14 @@ ApplicationWindow {
                                             // console.log(finvar1)
                                             // backend.payment_trigger("upload", value.replace('.', ''), "Gold", denom)
                                             console.log(amount)
-                                            console.log(taxamount)
+                                            // console.log(taxamount)
                                             // paytaxamount = Math.floor((amount+taxamount) * 10 ** 2) / 10 ** 2
-                                            console.log("paytaxamount-------"+paytaxamount)     
+                                            // console.log("paytaxamount-------"+paytaxamount)     
                                             stack.push(buyinfoscreen,  {"value": value, "denom": denom, "type": type, "ratepergram" : ratepergram, "amount" : amount, "taxamount": taxamount, "paytype": "credit"}, StackView.Immediate)
                                             // stack.push(fourthscreen, StackView.Immediate)
+                                            backend.count_trigger("cgc")
+                                            
+
                                         }
                                         // onClicked: {
                                         //         var component = Qt.createComponent("main.qml")
@@ -2377,6 +2531,7 @@ ApplicationWindow {
                                             // stack.push(fourthscreen, StackView.Immediate)
 
                                             stack.push(buyinfoscreen,  {"value": value, "denom": denom, "type": type, "ratepergram" : ratepergram, "amount" : amount, "taxamount": taxamount, "paytype": "debit"}, StackView.Immediate)
+                                            backend.count_trigger("cgc")
 
                                         }
                                         // onClicked: {
@@ -2433,6 +2588,7 @@ ApplicationWindow {
                             //                 // backend.loading_trigger(currTime)
                                             stack.push(buyinfoscreen,  {"value": value, "denom": denom, "type": type, "ratepergram" : ratepergram, "amount" : amount, "taxamount": taxamount, "paytype": "qr"}, StackView.Immediate)
 
+                                            backend.count_trigger("cgc")
                                             
                                         }
                                         // onClicked: {
@@ -2708,6 +2864,8 @@ ApplicationWindow {
                                 onClicked: {
                                     backend.payment_trigger("cancel", myrefid.text, "Gold", "denom")
                                     // backend.payment_trigger("upload", finvar1+"00", "Gold", denom)
+                                            // backend.count_trigger("cgc")
+
                                     // stack.pop(StackView.Immediate)
                                 }
                                 // onClicked: {
@@ -3552,6 +3710,7 @@ ApplicationWindow {
                 }
                 backend.play_trigger('thankyou', language)
                 language = "english"
+                backend.updatestock_trig("hfbfg")
             }
 
             Rectangle {

@@ -55,7 +55,6 @@ def pageclose():
     mywidget.close()
     # mywidget.show()
 
-
 # from pyquery import PyQuery as pq
 # d = pq(filename = 'index.html')
 # print(d.text())

@@ -25,7 +25,6 @@ serialInst.open()
 
 
 
-
 from tkinter import *
 from time import time
 from math import floor
@@ -212,16 +211,16 @@ def fraction5_10():
 
     
 
-# Create a Buttons
+# # Create a Buttons
 
 
-# Button1 = Button(root, text="0.5g", command=West, pady=50,padx=50)
-# Button2 = Button(root, text="1g", command=East, pady=50,padx=50)
-# Button3 = Button(root, text="2g", command=North, pady=50,padx=50)
-# Button4 = Button(root, text="3g", command=South, pady=50,padx=50)
-# Button5 = Button(root, text="5g", command=Centerr, pady=50,padx=50)
+# Button1 = Button(root, text="0.5g", command=fraction1_005, pady=50,padx=50)
+# Button2 = Button(root, text="1g", command=fraction2_01, pady=50,padx=50)
+# Button3 = Button(root, text="2g", command=fraction3_02, pady=50,padx=50)
+# Button4 = Button(root, text="3g", command=fraction4_05, pady=50,padx=50)
+# Button5 = Button(root, text="5g", command=fraction5_10, pady=50,padx=50)
 
-# # Set the position of buttons
+# # # Set the position of buttons
 # Button1.pack(side=LEFT)
 # Button2.pack(side=RIGHT)
 # Button3.pack(side=TOP)
